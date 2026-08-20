@@ -9,36 +9,76 @@
     body { background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; }
     .hidden { display: none !important; }
 
-    /* Auth Card & Tabs */
+    /* Auth Card */
     .card { background: white; padding: 25px; border-radius: 12px; width: 350px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
     .tabs { display: flex; margin-bottom: 20px; border-bottom: 2px solid #e4e6eb; }
     .tab { flex: 1; text-align: center; padding: 10px; cursor: pointer; font-weight: bold; color: #65676b; }
     .tab.active { color: #1877f2; border-bottom: 3px solid #1877f2; margin-bottom: -2px; }
-    
     .input-group { margin-bottom: 12px; }
     .input-group input { width: 100%; padding: 12px; border: 1px solid #ccd0d5; border-radius: 6px; outline: none; font-size: 14px; }
-    .input-group input:focus { border-color: #1877f2; }
-    
-    .auth-btn { width: 100%; padding: 12px; background: #1877f2; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 15px; margin-top: 5px; }
-    .auth-btn:hover { background: #166fe5; }
+    .auth-btn { width: 100%; padding: 12px; background: #1877f2; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 15px; }
 
-    /* Chat UI */
-    .chat-container { width: 100%; max-width: 450px; height: 90vh; background: #fff; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
-    .header { background: #1877f2; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
-    .logout-btn { background: #0056b3; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+    /* Main Container */
+    .chat-container { width: 100%; max-width: 450px; height: 90vh; background: #fff; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.15); position: relative; }
+    .header { background: #1877f2; color: white; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; position: relative; }
+    .header-user { display: flex; align-items: center; gap: 10px; }
 
-    .connect-bar { padding: 12px; background: #f7f8fa; display: flex; gap: 8px; border-bottom: 1px solid #e4e6eb; }
-    .connect-bar input { flex: 1; padding: 9px 12px; border: 1px solid #ccd0d5; border-radius: 6px; outline: none; font-size: 13px; }
-    .connect-bar button { padding: 9px 14px; background: #1877f2; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold; }
+    /* Three-Dots Menu */
+    .menu-container { position: relative; }
+    .three-dots-btn { background: none; border: none; color: white; font-size: 24px; cursor: pointer; padding: 0 8px; font-weight: bold; line-height: 1; }
+    .dropdown-menu { position: absolute; right: 0; top: 35px; background: white; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); width: 210px; z-index: 50; overflow: hidden; border: 1px solid #e4e6eb; }
+    .dropdown-item { padding: 12px 15px; color: #050505; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; border-bottom: 1px solid #f0f2f5; display: flex; align-items: center; gap: 8px; }
+    .dropdown-item:last-child { border-bottom: none; color: #d93025; }
+    .dropdown-item:hover { background: #e7f3ff; }
 
-    .messages-box { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f0f2f5; }
-    .msg { max-width: 75%; padding: 10px 14px; border-radius: 12px; font-size: 14px; word-wrap: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    /* Avatar Style */
+    .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255,255,255,0.3); background: #e4e6eb; flex-shrink: 0; }
+    .avatar-sm { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+
+    /* User List UI */
+    .user-list-section { padding: 15px; flex: 1; overflow-y: auto; background: #f7f8fa; }
+    .user-list-title { font-size: 14px; color: #65676b; font-weight: bold; margin-bottom: 10px; }
+    .user-item { background: white; padding: 10px 15px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; border: 1px solid #e4e6eb; transition: 0.2s; }
+    .user-item:hover { background: #e7f3ff; border-color: #1877f2; }
+    .user-info { display: flex; align-items: center; gap: 12px; }
+    .user-item-name { font-weight: bold; color: #050505; font-size: 15px; }
+    .chat-now-btn { background: #1877f2; color: white; border: none; padding: 6px 12px; border-radius: 15px; font-size: 12px; font-weight: bold; }
+
+    /* Active Chat Header Bar */
+    .chat-partner-bar { background: #e7f3ff; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1877f2; }
+    .partner-info { display: flex; align-items: center; gap: 10px; font-weight: bold; }
+    .back-btn { background: #ccd0d5; color: #050505; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
+
+    /* Messages UI */
+    .messages-box { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f0f2f5; overflow-x: hidden; }
+    .msg { max-width: 75%; padding: 10px 14px; border-radius: 12px; font-size: 14px; word-wrap: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.08); position: relative; touch-action: pan-y; user-select: none; will-change: transform; }
     .sent { align-self: flex-end; background: #1877f2; color: white; border-bottom-right-radius: 2px; }
     .received { align-self: flex-start; background: white; color: #050505; border-bottom-left-radius: 2px; }
+
+    .quoted-msg { font-size: 12px; padding: 6px 10px; border-radius: 6px; margin-bottom: 6px; border-left: 3px solid; background: rgba(0,0,0,0.06); word-wrap: break-word; }
+    .sent .quoted-msg { border-left-color: #fff; background: rgba(255,255,255,0.25); color: #fff; }
+    .received .quoted-msg { border-left-color: #1877f2; background: #e7f3ff; color: #050505; }
+    
+    .reply-preview { background: #e7f3ff; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #ccd0d5; font-size: 12px; }
+    .reply-preview-text { color: #050505; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 85%; }
 
     .input-bar { padding: 12px; background: #fff; display: flex; gap: 8px; border-top: 1px solid #e4e6eb; }
     .input-bar input { flex: 1; padding: 10px 14px; border: 1px solid #ccd0d5; border-radius: 20px; outline: none; }
     .input-bar button { padding: 10px 18px; background: #1877f2; color: white; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; }
+
+    /* WhatsApp Floating Chat Icon Button */
+    .fab-btn { position: absolute; bottom: 25px; right: 20px; width: 55px; height: 55px; background: #1877f2; color: white; border: none; border-radius: 50%; font-size: 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); cursor: pointer; display: flex; justify-content: center; align-items: center; transition: 0.2s; z-index: 10; }
+    .fab-btn:active { transform: scale(0.95); }
+
+    /* Modal Dialogs */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 100; }
+    .modal-card { background: white; padding: 20px; border-radius: 12px; width: 330px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+    .modal-card h3 { margin-bottom: 12px; font-size: 16px; color: #050505; }
+    .modal-card input { width: 100%; padding: 10px; border: 1px solid #ccd0d5; border-radius: 6px; outline: none; margin: 4px 0 10px 0; font-size: 13px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+    .modal-actions button { padding: 8px 14px; border-radius: 6px; border: none; cursor: pointer; font-weight: bold; font-size: 13px; }
+    .btn-cancel { background: #e4e6eb; color: #050505; }
+    .btn-confirm { background: #1877f2; color: white; }
   </style>
 </head>
 <body>
@@ -50,48 +90,71 @@
       <div class="tab" id="signupTab">সাইনআপ</div>
     </div>
 
-    <!-- Login Form (Username + Password) -->
     <div id="loginForm">
-      <div class="input-group">
-        <input type="text" id="loginUsername" placeholder="ইউজার আইডি">
-      </div>
-      <div class="input-group">
-        <input type="password" id="loginPass" placeholder="পাসওয়ার্ড">
-      </div>
+      <div class="input-group"><input type="text" id="loginUsername" placeholder="ইউজার আইডি"></div>
+      <div class="input-group"><input type="password" id="loginPass" placeholder="পাসওয়ার্ড"></div>
       <button class="auth-btn" id="loginBtn">লগইন করুন</button>
     </div>
 
-    <!-- Signup Form (Gmail + Username + Password) -->
     <div id="signupForm" class="hidden">
-      <div class="input-group">
-        <input type="email" id="signupEmail" placeholder="আপনার Gmail">
-      </div>
-      <div class="input-group">
-        <input type="text" id="signupUsername" placeholder="ইউজার আইডি (ইউনিক হতে হবে)">
-      </div>
-      <div class="input-group">
-        <input type="password" id="signupPass" placeholder="পাসওয়ার্ড">
-      </div>
+      <div class="input-group"><input type="email" id="signupEmail" placeholder="আপনার Gmail"></div>
+      <div class="input-group"><input type="text" id="signupUsername" placeholder="ইউজার আইডি"></div>
+      <div class="input-group"><input type="password" id="signupPass" placeholder="পাসওয়ার্ড"></div>
+      <div class="input-group"><input type="url" id="signupPhotoUrl" placeholder="প্রোফাইল ছবির ছবি লিংক (ঐচ্ছিক)"></div>
       <button class="auth-btn" id="signupBtn">অ্যাকাউন্ট তৈরি করুন</button>
     </div>
   </div>
 
-  <!-- Main Chat Box -->
+  <!-- Main App Window -->
   <div class="chat-container hidden" id="chatContainer">
     <div class="header">
-      <div>
-        <div id="myUserDisplay" style="font-size: 16px;">User</div>
-        <div id="myEmailDisplay" style="font-size: 11px; opacity: 0.85;">email@gmail.com</div>
+      <div class="header-user">
+        <img id="myAvatar" class="avatar" src="" alt="Profile">
+        <div>
+          <div id="myUserDisplay" style="font-size: 15px;">User</div>
+          <div id="myEmailDisplay" style="font-size: 11px; opacity: 0.85;">email@gmail.com</div>
+        </div>
       </div>
-      <button class="logout-btn" id="logoutBtn">লগআউট</button>
+      
+      <!-- 3-Dots Dropdown Button -->
+      <div class="menu-container">
+        <button class="three-dots-btn" id="menuBtn">⋮</button>
+        <div class="dropdown-menu hidden" id="dropdownMenu">
+          <div class="dropdown-item" id="openSettingsBtn">⚙️ অ্যাকাউন্ট সেটিং (প্রোফাইল/পাসওয়ার্ড)</div>
+          <div class="dropdown-item" id="logoutBtn">🚪 লগআউট</div>
+        </div>
+      </div>
     </div>
 
-    <div class="connect-bar">
-      <input type="text" id="targetUsername" placeholder="২য় ইউজারের User ID লিখুন">
-      <button id="connectBtn">কানেক্ট</button>
+    <!-- User List -->
+    <div class="user-list-section" id="userListSection">
+      <div class="user-list-title">সাম্প্রতিক চ্যাট তালিকা:</div>
+      <div id="usersListContainer"></div>
     </div>
 
-    <div class="messages-box" id="messagesBox"></div>
+    <!-- Active Chat Section -->
+    <div class="hidden" id="chatPartnerBar">
+      <div class="chat-partner-bar">
+        <div class="partner-info">
+          <img id="partnerAvatar" class="avatar-sm" src="" alt="Partner">
+          <span id="partnerNameDisplay"></span>
+        </div>
+        <button class="back-btn" id="backToListBtn">← ব্যাকে যান</button>
+      </div>
+    </div>
+
+    <div class="messages-box hidden" id="messagesBox"></div>
+
+    <!-- Floating Chat Button -->
+    <button class="fab-btn" id="openModalBtn">💬</button>
+
+    <!-- Reply Preview Box -->
+    <div class="reply-preview hidden" id="replyPreview">
+      <div class="reply-preview-text">
+        <b style="color: #1877f2;">রিপ্লাই:</b> <span id="replyTargetText"></span>
+      </div>
+      <button id="cancelReplyBtn" style="border:none; background:none; cursor:pointer; font-weight:bold; color:#65676b;">✕</button>
+    </div>
 
     <div class="input-bar hidden" id="inputBar">
       <input type="text" id="msgText" placeholder="মেসেজ লিখুন...">
@@ -99,10 +162,44 @@
     </div>
   </div>
 
+  <!-- Add User Modal Popup -->
+  <div class="modal-overlay hidden" id="addUserModal">
+    <div class="modal-card">
+      <h3>নতুন চ্যাট শুরু করুন</h3>
+      <p style="font-size: 12px; color: #65676b;">যাকে মেসেজ পাঠাতে চান তার ইউজার আইডি লিখুন:</p>
+      <input type="text" id="searchUsernameInput" placeholder="ইউজার আইডি (যেমন: afruja1234)">
+      <div class="modal-actions">
+        <button class="btn-cancel" id="closeModalBtn">বাতিল</button>
+        <button class="btn-confirm" id="startChatBtn">চ্যাট শুরু করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Settings & Change Password Modal -->
+  <div class="modal-overlay hidden" id="settingsModal">
+    <div class="modal-card">
+      <h3>প্রোফাইল সেটিং</h3>
+      
+      <label style="font-size: 12px; font-weight: bold; color: #65676b;">ইউজার আইডি পরিবর্তন:</label>
+      <input type="text" id="editUsernameInput" placeholder="নতুন ইউজার আইডি">
+
+      <label style="font-size: 12px; font-weight: bold; color: #65676b;">ছবি লিংক (URL) পরিবর্তন:</label>
+      <input type="url" id="editPhotoUrlInput" placeholder="নতুন ছবির URL">
+
+      <label style="font-size: 12px; font-weight: bold; color: #65676b;">নতুন পাসওয়ার্ড (ঐচ্ছিক):</label>
+      <input type="password" id="editPasswordInput" placeholder="পাসওয়ার্ড না বদলালে ফাঁকা রাখুন">
+
+      <div class="modal-actions">
+        <button class="btn-cancel" id="closeSettingsBtn">বাতিল</button>
+        <button class="btn-confirm" id="saveSettingsBtn">সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, collection, query, where, getDocs, addDoc, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updatePassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, query, where, getDocs, addDoc, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDBQ3WFFxT89FyNLJmHpT3oBOhhF4ds6AQ",
@@ -121,6 +218,14 @@
     let currentUserData = null;
     let partnerData = null;
     let chatUnsubscribe = null;
+    let selectedReply = null;
+
+    function getAvatarUrl(url, name) {
+      if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
+        return url;
+      }
+      return `https://ui-avatars.com/api/?name=${encodeURIComponent(name || 'U')}&background=1877f2&color=fff&bold=true`;
+    }
 
     // DOM Elements
     const authCard = document.getElementById('authCard');
@@ -128,7 +233,7 @@
     const signupTab = document.getElementById('signupTab');
     const loginForm = document.getElementById('loginForm');
     const signupForm = document.getElementById('signupForm');
-    
+
     const loginUsername = document.getElementById('loginUsername');
     const loginPass = document.getElementById('loginPass');
     const loginBtn = document.getElementById('loginBtn');
@@ -136,175 +241,148 @@
     const signupEmail = document.getElementById('signupEmail');
     const signupUsername = document.getElementById('signupUsername');
     const signupPass = document.getElementById('signupPass');
+    const signupPhotoUrl = document.getElementById('signupPhotoUrl');
     const signupBtn = document.getElementById('signupBtn');
 
     const chatContainer = document.getElementById('chatContainer');
+    const myAvatar = document.getElementById('myAvatar');
     const myUserDisplay = document.getElementById('myUserDisplay');
     const myEmailDisplay = document.getElementById('myEmailDisplay');
+    
+    const menuBtn = document.getElementById('menuBtn');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const openSettingsBtn = document.getElementById('openSettingsBtn');
     const logoutBtn = document.getElementById('logoutBtn');
-    const targetUsername = document.getElementById('targetUsername');
-    const connectBtn = document.getElementById('connectBtn');
+
+    const settingsModal = document.getElementById('settingsModal');
+    const editUsernameInput = document.getElementById('editUsernameInput');
+    const editPhotoUrlInput = document.getElementById('editPhotoUrlInput');
+    const editPasswordInput = document.getElementById('editPasswordInput');
+    const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+    const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+
+    const userListSection = document.getElementById('userListSection');
+    const usersListContainer = document.getElementById('usersListContainer');
+    const chatPartnerBar = document.getElementById('chatPartnerBar');
+    const partnerAvatar = document.getElementById('partnerAvatar');
+    const partnerNameDisplay = document.getElementById('partnerNameDisplay');
+    const backToListBtn = document.getElementById('backToListBtn');
+
     const messagesBox = document.getElementById('messagesBox');
     const inputBar = document.getElementById('inputBar');
     const msgText = document.getElementById('msgText');
     const sendBtn = document.getElementById('sendBtn');
 
-    // Tab Switcher
+    const openModalBtn = document.getElementById('openModalBtn');
+    const addUserModal = document.getElementById('addUserModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const startChatBtn = document.getElementById('startChatBtn');
+    const searchUsernameInput = document.getElementById('searchUsernameInput');
+
+    const replyPreview = document.getElementById('replyPreview');
+    const replyTargetText = document.getElementById('replyTargetText');
+    const cancelReplyBtn = document.getElementById('cancelReplyBtn');
+
+    // Tab Logic
     loginTab.addEventListener('click', () => {
-      loginTab.classList.add('active');
-      signupTab.classList.remove('active');
-      loginForm.classList.remove('hidden');
-      signupForm.classList.add('hidden');
+      loginTab.classList.add('active'); signupTab.classList.remove('active');
+      loginForm.classList.remove('hidden'); signupForm.classList.add('hidden');
     });
-
     signupTab.addEventListener('click', () => {
-      signupTab.classList.add('active');
-      loginTab.classList.remove('active');
-      signupForm.classList.remove('hidden');
-      loginForm.classList.add('hidden');
+      signupTab.classList.add('active'); loginTab.classList.remove('active');
+      signupForm.classList.remove('hidden'); loginForm.classList.add('hidden');
     });
 
-    // Handle Signup (Gmail + Username + Password)
-    signupBtn.addEventListener('click', async () => {
-      const email = signupEmail.value.trim();
-      const username = signupUsername.value.trim().toLowerCase();
-      const password = signupPass.value.trim();
+    // Toggle Dropdown Menu
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dropdownMenu.classList.toggle('hidden');
+    });
 
-      if (!email || !username || !password) return alert('সকল ঘর পূরণ করুন!');
+    document.addEventListener('click', () => {
+      dropdownMenu.classList.add('hidden');
+    });
+
+    // Open Settings Modal
+    openSettingsBtn.addEventListener('click', () => {
+      dropdownMenu.classList.add('hidden');
+      editUsernameInput.value = currentUserData.username;
+      editPhotoUrlInput.value = currentUserData.photoUrl || '';
+      editPasswordInput.value = '';
+      settingsModal.classList.remove('hidden');
+    });
+
+    closeSettingsBtn.addEventListener('click', () => {
+      settingsModal.classList.add('hidden');
+    });
+
+    // Save Settings (Update Username, Photo, Password)
+    saveSettingsBtn.addEventListener('click', async () => {
+      const newUsername = editUsernameInput.value.trim().toLowerCase();
+      const newPhotoUrl = editPhotoUrlInput.value.trim();
+      const newPassword = editPasswordInput.value.trim();
+
+      if (!newUsername) return alert('ইউজার আইডি খালি রাখা যাবে না!');
 
       try {
-        const q = query(collection(db, "users"), where("username", "==", username));
-        const snap = await getDocs(q);
-        if (!snap.empty) return alert('এই ইউজার আইডিটি ইতিমধ্যে ব্যবহার করা হয়েছে!');
-
-        const res = await createUserWithEmailAndPassword(auth, email, password);
-        
-        const userData = { uid: res.user.uid, email: email, username: username };
-        await setDoc(doc(db, "users", res.user.uid), userData);
-
-        alert('সাইনআপ সফল হয়েছে! এবার লগইন করুন।');
-        loginTab.click();
-      } catch (err) {
-        alert('ত্রুটি: ' + err.message);
-      }
-    });
-
-    // Handle Login (Username + Password)
-    loginBtn.addEventListener('click', async () => {
-      const username = loginUsername.value.trim().toLowerCase();
-      const password = loginPass.value.trim();
-
-      if (!username || !password) return alert('ইউজার আইডি ও পাসওয়ার্ড দিন!');
-
-      try {
-        const q = query(collection(db, "users"), where("username", "==", username));
-        const snap = await getDocs(q);
-
-        if (snap.empty) return alert('এই ইউজার আইডির কোনো অ্যাকাউন্ট পাওয়া যায়নি!');
-
-        let userEmail = '';
-        snap.forEach(docSnap => userEmail = docSnap.data().email);
-
-        await signInWithEmailAndPassword(auth, userEmail, password);
-      } catch (err) {
-        alert('লগইন করতে ব্যর্থ! পাসওয়ার্ড চেক করুন।');
-      }
-    });
-
-    // Auth State Monitor (Fixed Auto-Hide Bug)
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        try {
-          const userDoc = await getDoc(doc(db, "users", user.uid));
-          if (userDoc.exists()) {
-            currentUserData = userDoc.data();
-            authCard.classList.add('hidden');
-            chatContainer.classList.remove('hidden');
-            myUserDisplay.innerText = currentUserData.username;
-            myEmailDisplay.innerText = currentUserData.email;
-          } else {
-            await signOut(auth);
-            authCard.classList.remove('hidden');
-            chatContainer.classList.add('hidden');
-          }
-        } catch (e) {
-          authCard.classList.remove('hidden');
-          chatContainer.classList.add('hidden');
+        // 1. Username Check (if changed)
+        if (newUsername !== currentUserData.username.toLowerCase()) {
+          const q = query(collection(db, "users"), where("username", "==", newUsername));
+          const snap = await getDocs(q);
+          if (!snap.empty) return alert('এই নতুন ইউজার আইডিটি অন্য কেউ ইতিমধ্যে ব্যবহার করছে!');
         }
-      } else {
-        authCard.classList.remove('hidden');
-        chatContainer.classList.add('hidden');
-        currentUserData = null;
-      }
-    });
 
-    logoutBtn.addEventListener('click', () => signOut(auth));
-
-    // Connect to Partner
-    connectBtn.addEventListener('click', async () => {
-      const input = targetUsername.value.trim().toLowerCase();
-      if (!input) return alert('ইউজার আইডি লিখুন');
-
-      const q = query(collection(db, "users"), where("username", "==", input));
-      const snap = await getDocs(q);
-
-      let found = null;
-      snap.forEach(d => found = d.data());
-
-      if (found && found.uid !== currentUserData.uid) {
-        partnerData = found;
-        inputBar.classList.remove('hidden');
-        loadMessages();
-      } else {
-        alert('ইউজার পাওয়া যায়নি বা নিজের আইডি দিয়েছেন!');
-      }
-    });
-
-    function getRoomId() {
-      return [currentUserData.uid, partnerData.uid].sort().join('_');
-    }
-
-    // Realtime Chat Engine
-    function loadMessages() {
-      if (chatUnsubscribe) chatUnsubscribe();
-      messagesBox.innerHTML = '';
-
-      const roomId = getRoomId();
-      const q = query(collection(db, "rooms", roomId, "messages"), orderBy("timestamp", "asc"));
-
-      chatUnsubscribe = onSnapshot(q, (snapshot) => {
-        messagesBox.innerHTML = '';
-        snapshot.forEach((docSnap) => {
-          const msg = docSnap.data();
-          const isMe = msg.sender === currentUserData.uid;
-
-          const div = document.createElement('div');
-          div.className = `msg ${isMe ? 'sent' : 'received'}`;
-          div.innerText = msg.text;
-          messagesBox.appendChild(div);
+        // 2. Update Firestore User Profile
+        await updateDoc(doc(db, "users", currentUserData.uid), {
+          username: newUsername,
+          photoUrl: newPhotoUrl
         });
-        messagesBox.scrollTop = messagesBox.scrollHeight;
-      });
-    }
 
-    async function sendMessage() {
-      const text = msgText.value.trim();
-      if (!text || !partnerData) return;
+        currentUserData.username = newUsername;
+        currentUserData.photoUrl = newPhotoUrl;
 
-      msgText.value = '';
-      const roomId = getRoomId();
+        myUserDisplay.innerText = newUsername;
+        myAvatar.src = getAvatarUrl(newPhotoUrl, newUsername);
 
-      await addDoc(collection(db, "rooms", roomId, "messages"), {
-        sender: currentUserData.uid,
-        text: text,
-        timestamp: serverTimestamp()
-      });
-    }
+        // 3. Password Update (if entered)
+        if (newPassword) {
+          if (newPassword.length < 6) return alert('পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে!');
+          await updatePassword(auth.currentUser, newPassword);
+          alert('প্রোফাইল এবং পাসওয়ার্ড সফলভাবে পরিবর্তিত হয়েছে!');
+        } else {
+          alert('প্রোফাইল তথ্য সফলভাবে আপডেট হয়েছে!');
+        }
 
-    sendBtn.addEventListener('click', sendMessage);
-    msgText.addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') sendMessage();
+        settingsModal.classList.add('hidden');
+      } catch (err) {
+        alert('আপডেট ব্যর্থ! ' + err.message);
+      }
     });
-  </script>
-</body>
-</html>
+
+    // Modal Events
+    openModalBtn.addEventListener('click', () => {
+      searchUsernameInput.value = '';
+      addUserModal.classList.remove('hidden');
+    });
+    closeModalBtn.addEventListener('click', () => {
+      addUserModal.classList.add('hidden');
+    });
+
+    // Start Chat
+    startChatBtn.addEventListener('click', async () => {
+      const targetUsername = searchUsernameInput.value.trim().toLowerCase();
+      if (!targetUsername) return alert('ইউজার আইডি লিখুন!');
+      if (targetUsername === currentUserData.username.toLowerCase()) {
+        return alert('নিজের আইডি তে চ্যাট খোলা যাবে না!');
+      }
+
+      try {
+        const q = query(collection(db, "users"), where("username", "==", targetUsername));
+        const snap = await getDocs(q);
+
+        if (snap.empty) {
+          alert('এই ইউজার আইডির কোনো অ্যাকাউন্ট পাওয়া যায়নি!');
+        } else {
+          let foundUser = null;
+          snap.forEach(docSnap => foundUser = docSnap.data());
+          a
